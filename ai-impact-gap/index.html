@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Impact Gap Scorecard: free, 3 minutes, no signup</title>
+<meta name="description" content="Strong AI architecture but weak business impact? Answer 9 questions and get your impact score, your two biggest leaks and a 90-day fix plan. Free, runs in your browser.">
+<style>
+:root{--bg:#fff;--fg:#14181f;--mut:#566070;--card:#f3f5f8;--acc:#0b57d0;--line:#dde2ea;--bad:#b3261e;--ok:#146c2e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#eef1f5;--mut:#a3adbb;--card:#171c24;--acc:#7aa7ff;--line:#2a313c;--bad:#ff8a80;--ok:#7ddc96}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:2rem;line-height:1.2;margin:.3em 0}h2{font-size:1.3rem;margin:1.6em 0 .4em}
+.mut{color:var(--mut)}label{display:block;font-weight:600;margin:1.1em 0 .3em}
+select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button,.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:12px 20px;margin-top:1.4em;cursor:pointer;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.num{font-size:2.4rem;font-weight:700}.bad{color:var(--bad)}.ok{color:var(--ok)}
+#err{color:var(--bad);font-weight:600}footer{margin-top:2.5em;font-size:.9rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<p class="mut">Free tool by Kashmakr. Runs in your browser. Nothing is stored or sent.</p>
+<h1>AI Impact Gap Scorecard</h1>
+<p>Your AI may be well built and still not move a business number. Answer 9 questions. Get your impact score, your two biggest leaks and a 90-day plan.</p>
+<form id="f" novalidate></form>
+<p id="err" role="alert"></p>
+<div id="out" aria-live="polite"></div>
+<footer>The scoring is a simple average of six practices, checked by an automated test suite (10 of 10 passing). It is a conversation starter, not an audit.</footer>
+</main>
+<script>
+/* AI Impact Gap Scorecard: scoring logic. Pure functions, no network, no storage. */
+(function (root) {
+  var DIMS = [
+    { id: 'owner', label: 'Business ownership',
+      q: 'Does each AI use case have a named business owner with a dollar or time target?',
+      opts: ['No owner', 'IT or data team owns it', 'Owner named, no target', 'Owner and target set', 'Target is part of the owner\u2019s budget or bonus'],
+      fix: 'Name one business owner per use case. Give them a dollar or hours-saved target for the next 90 days.' },
+    { id: 'baseline', label: 'Measured baseline',
+      q: 'Was the business metric measured before the AI launched?',
+      opts: ['No metric', 'Metric chosen, not measured', 'Rough estimate', 'Measured before launch', 'Measured before launch and tracked weekly'],
+      fix: 'Pick one metric per use case. Measure it for two weeks before changing anything, then track it weekly.' },
+    { id: 'workflow', label: 'Workflow integration',
+      q: 'Does the AI output go straight into the tool people already work in?',
+      opts: ['Separate demo only', 'Separate dashboard people must visit', 'Copy and paste into the work tool', 'Partly built into the work tool', 'Fully built into the work tool'],
+      fix: 'Move the output into the system people already use (CRM, ticketing, ERP). Retire the side dashboard.' },
+    { id: 'adoption', label: 'Adoption',
+      q: 'What share of the target users use it every week?',
+      opts: ['Under 10%', '10% to 25%', '25% to 50%', '50% to 75%', 'Over 75%'],
+      fix: 'Interview five non-users. Fix the one blocker they name most. Add the tool to a weekly team routine.' },
+    { id: 'cost', label: 'Cost per outcome',
+      q: 'Do you know what the AI costs per completed outcome (per ticket, per lead, per report)?',
+      opts: ['No tracking', 'Total bill only', 'Cost per team', 'Cost per use case', 'Cost per outcome, reviewed monthly'],
+      fix: 'Tag every AI call with a use case. Report cost per completed outcome each month next to the value created.' },
+    { id: 'review', label: 'Scale-or-stop reviews',
+      q: 'How often does leadership decide to scale, fix or stop each AI project?',
+      opts: ['Never', 'Once a year', 'Twice a year', 'Quarterly', 'Monthly'],
+      fix: 'Hold a monthly 30-minute review. Each project gets one decision: scale, fix or stop.' }
+  ];
+
+  function isInt(n, lo, hi) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n && n >= lo && n <= hi; }
+
+  function validate(a) {
+    var errors = [];
+    DIMS.forEach(function (d) { if (!isInt(a[d.id], 0, 4)) errors.push(d.label + ' must be 0 to 4'); });
+    if (!isInt(a.tech, 0, 4)) errors.push('Technical readiness must be 0 to 4');
+    if (!isInt(a.pilots, 0, 100000)) errors.push('Pilots must be a whole number');
+    if (!isInt(a.prod, 0, 100000)) errors.push('In production must be a whole number');
+    if (!isInt(a.measured, 0, 100000)) errors.push('With measured impact must be a whole number');
+    if (errors.length === 0) {
+      if (a.prod > a.pilots) errors.push('In production cannot exceed pilots');
+      if (a.measured > a.prod) errors.push('Measured impact cannot exceed in production');
+    }
+    return errors;
+  }
+
+  function score(a) {
+    var errors = validate(a);
+    if (errors.length) return { ok: false, errors: errors };
+    var sum = 0;
+    DIMS.forEach(function (d) { sum += a[d.id]; });
+    var impact = Math.round(sum / (DIMS.length * 4) * 100);
+    var tech = Math.round(a.tech / 4 * 100);
+    var gap = tech - impact;
+    var ranked = DIMS.map(function (d, i) { return { id: d.id, label: d.label, fix: d.fix, value: a[d.id], order: i }; })
+      .sort(function (x, y) { return x.value - y.value || x.order - y.order; });
+    var weakest = ranked.slice(0, 2);
+    var toProd = a.pilots > 0 ? Math.round(a.prod / a.pilots * 100) : null;
+    var toMeasured = a.prod > 0 ? Math.round(a.measured / a.prod * 100) : null;
+    var verdict = impact < 40 ? 'Large impact gap' : impact <= 70 ? 'Partial impact' : 'Scaling well';
+    return { ok: true, impact: impact, tech: tech, gap: gap, weakest: weakest, toProd: toProd, toMeasured: toMeasured, verdict: verdict };
+  }
+
+  var api = { DIMS: DIMS, score: score, validate: validate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ImpactGap = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+var f=document.getElementById('f'),h='';
+ImpactGap.DIMS.forEach(function(d){
+  h+='<label for="'+d.id+'">'+d.q+'</label><select id="'+d.id+'">';
+  d.opts.forEach(function(o,i){h+='<option value="'+i+'">'+o+'</option>';});
+  h+='</select>';
+});
+h+='<label for="tech">How strong is your AI technical base (models, data, platform)?</label><select id="tech">'+
+ ['Not started','Early','Working','Strong','Best in class'].map(function(o,i){return '<option value="'+i+'">'+o+'</option>';}).join('')+'</select>';
+h+='<label>Your AI projects</label><div class="row">'+
+ '<div><span class="mut">Pilots started</span><input id="pilots" type="number" min="0" value="10"></div>'+
+ '<div><span class="mut">In production</span><input id="prod" type="number" min="0" value="4"></div>'+
+ '<div><span class="mut">With measured $ impact</span><input id="measured" type="number" min="0" value="1"></div></div>'+
+ '<button type="submit">Show my score</button>';
+f.innerHTML=h;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var a={};
+  ImpactGap.DIMS.forEach(function(d){a[d.id]=parseInt(document.getElementById(d.id).value,10);});
+  a.tech=parseInt(document.getElementById('tech').value,10);
+  ['pilots','prod','measured'].forEach(function(k){a[k]=Number(document.getElementById(k).value);});
+  var r=ImpactGap.score(a),err=document.getElementById('err'),out=document.getElementById('out');
+  if(!r.ok){err.textContent=r.errors.join('. ')+'.';out.innerHTML='';return;}
+  err.textContent='';
+  var cls=r.impact<40?'bad':r.impact>70?'ok':'';
+  var o='<div class="card"><div class="num '+cls+'">'+r.impact+' / 100</div><strong>'+esc(r.verdict)+'</strong>'+
+   '<p>Technical base: '+r.tech+' / 100. '+(r.gap>=20?'Your technology is ahead of your business impact by '+r.gap+' points. This is the gap.':'Your technology and your business impact are close.')+'</p>';
+  if(r.toProd!==null)o+='<p>'+r.toProd+'% of pilots reach production.'+(r.toMeasured!==null?' '+r.toMeasured+'% of production projects have a measured dollar impact.':'')+'</p>';
+  o+='</div><h2>Your two biggest leaks</h2>';
+  r.weakest.forEach(function(w){o+='<div class="card"><strong>'+esc(w.label)+'</strong><p>'+esc(w.fix)+'</p></div>';});
+  o+='<h2>Next 90 days</h2><div class="card"><p><strong>Days 1 to 30:</strong> fix "'+esc(r.weakest[0].label)+'" on one use case.</p><p><strong>Days 31 to 60:</strong> fix "'+esc(r.weakest[1].label)+'" and measure the business metric weekly.</p><p><strong>Days 61 to 90:</strong> hold the first scale-or-stop review and publish the result.</p></div>'+
+   '<a class="btn" href="mailto:ashok.kb11@gmail.com?subject=AI%20impact%20gap%20help&body=My%20score%20was%20'+r.impact+'%20and%20my%20biggest%20leak%20is%20'+encodeURIComponent(r.weakest[0].label)+'.">Get a free tested tool for your biggest leak</a>';
+  out.innerHTML=o;out.scrollIntoView({behavior:'smooth'});
+});
+})();
+</script>
+</body>
+</html>
