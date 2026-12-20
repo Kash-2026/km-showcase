@@ -67,3 +67,4 @@ async function enable(){
 enable().catch(()=>{});
 
 $('checkdownload').onclick=()=>{const text=['Kashmakr · AY 2026–27 preparation checklist',$('plan').textContent,...Array.from($('checks').querySelectorAll('label'),l=>(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent),'Review eligibility and submit only on the official portal.'];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text.join('\n\n')],{type:'text/plain'}));a.download='itr-preparation-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+document.getElementById('route-example').onclick=()=>{document.getElementById('work').value='salary';document.getElementById('profile').value='simple';document.getElementById('flag').checked=false;route();calc()};

@@ -7,6 +7,6 @@
 - [MARZ Workforce](https://mars-workforce.ai.studio/)
 
 ## Products
-- [India tax guide](https://kash-2026.github.io/km-showcase/tools/tax.html) Find your filing route, compare salary tax scenarios and resolve missing GST invoices.
-- [VC bridge reserve stress test](https://kash-2026.github.io/km-showcase/tools/reserves.html) What if three companies need bridge funding at once and a co-investor backs out?
-- [Consultant change request planner](https://kash-2026.github.io/km-showcase/tools/client.html) Quote extra work, reset a delayed deadline and follow up on unpaid invoices in one client email.
+- [India ITR & GST Assistant](https://kash-2026.github.io/km-showcase/tools/tax.html) Find your filing route, compare salary tax scenarios and resolve missing GST invoices.
+- [VC Portfolio Cash & Funding Planner](https://kash-2026.github.io/km-showcase/tools/reserves.html) What if three companies need bridge funding at once and a co-investor backs out?
+- [Consultant Payment & Change Planner](https://kash-2026.github.io/km-showcase/tools/client.html) Quote extra work, reset a delayed deadline and follow up on unpaid invoices in one client email.
