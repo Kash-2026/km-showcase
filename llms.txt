@@ -8,5 +8,5 @@
 
 ## Products
 - [India tax guide](https://kash-2026.github.io/km-showcase/tools/tax.html) Find your filing route, compare salary tax scenarios and resolve missing GST invoices.
-- [Funding gap stress test](https://kash-2026.github.io/km-showcase/tools/bridge.html) If a round slips two months, how much cash keeps you operating until it closes?
-- [Scope & margin planner](https://kash-2026.github.io/km-showcase/tools/scope.html) Price an extra request and draft two options for the client before saying yes.
+- [VC bridge reserve stress test](https://kash-2026.github.io/km-showcase/tools/reserves.html) What if three companies need bridge funding at once and a co-investor backs out?
+- [Consultant change request planner](https://kash-2026.github.io/km-showcase/tools/client.html) Quote extra work, reset a delayed deadline and follow up on unpaid invoices in one client email.
