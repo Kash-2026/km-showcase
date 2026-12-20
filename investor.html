@@ -899,7 +899,18 @@ body {
   .how-steps { flex-direction: column; align-items: center; }
 }
 </style>
-</head>
+<style>
+#products{scroll-margin-top:90px;padding-block:56px}
+#products .km-made{text-align:center;color:#ffcf52;font:700 14px/1.5 system-ui;letter-spacing:2px;text-transform:uppercase}
+#products h2{font-size:clamp(34px,4vw,60px);line-height:1.1;margin:14px auto;text-align:center}
+#products .feature-card{display:flex;flex-direction:column;align-items:stretch;padding:24px;background:#201532;border:1px solid #583668;border-radius:20px}
+#products h3{font-size:22px;line-height:1.22;margin:14px 0;color:white}
+#products .km-value{color:#e3dbf1;line-height:1.55;margin-bottom:24px;flex:1}
+#products .km-try,.km-jump{display:block;text-align:center;border-radius:12px;padding:16px;background:linear-gradient(105deg,#ffda57,#ffaf42);color:#21102f!important;font:800 17px/1.3 system-ui;text-decoration:none;box-shadow:0 4px 22px #ffb52625}
+#products .km-try:hover,.km-jump:hover{background:#fff1b0;transform:translateY(-2px)}
+.km-jump{display:inline-block;margin:6px 0 14px}
+#products a:focus-visible,.km-jump:focus-visible{outline:3px solid white;outline-offset:4px}
+</style></head>
 <body>
 
 <!-- DEVTOOLS SECURITY SHIELD WARNING OVERLAY -->
@@ -954,13 +965,13 @@ body {
     </p>
 
     <div style="margin: 14px auto 0; max-width: 640px; font-size: 0.82rem; line-height: 1.7; color: rgba(232,224,245,0.8);">
-      <div>Three free products (no signup): <a href="https://kash-2026.github.io/km-showcase/tools/" target="_blank" rel="noopener" style="color:#FFD700; font-weight:700; word-break:break-all;">https://kash-2026.github.io/km-showcase/tools/</a></div>
+      <div><a class="km-jump" href="#products">Try all three products for free ↓</a></div>
       <div>Pitch Deck (PDF): <a href="https://kash-2026.github.io/km-showcase/KashMakr-AI-global-pitch-deck.pdf" target="_blank" rel="noopener" style="color:#FFD700; font-weight:700; word-break:break-all;">https://kash-2026.github.io/km-showcase/KashMakr-AI-global-pitch-deck.pdf</a></div>
     </div>
   </div>
 </section>
 
-<section class="features" id="products"><h2 class="section-title">Three products. One distribution thesis.</h2><p style="margin:0 auto 28px;max-width:680px;text-align:center;color:#eee">Start with a free decision people already face. Test whether they return, share the output and ask for a custom workflow. These are adoption hypotheses.</p><div class="features-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><div class="feature-card"><h3>India tax guide</h3><p style="color:#ffd95a">Employees & independent businesses</p><p>A recurring problem for households and small firms. Test whether a guided checklist reduces the time spent collecting missing records.</p><a style="display:inline-block;padding:14px 0;color:#ffdb68" href="tools/tax.html">Try the product ↗</a></div><div class="feature-card"><h3>VC bridge reserve stress test</h3><p style="color:#ffd95a">VCs & fund managers</p><p>Test whether partners use a shared reserve shortfall and company-level gaps to challenge assumptions before an investment committee meeting.</p><a style="display:inline-block;padding:14px 0;color:#ffdb68" href="tools/reserves.html">Try the product ↗</a></div><div class="feature-card"><h3>Consultant change request planner</h3><p style="color:#ffd95a">Consultants & agencies</p><p>Test whether consultants share the generated change request when a client adds work or misses an approval.</p><a style="display:inline-block;padding:14px 0;color:#ffdb68" href="tools/client.html">Try the product ↗</a></div></div></section>
+<section class="features" id="products"><div class="km-made">Created by the Kashmakr app</div><h2 class="section-title">Try all three products <span style="color:#ffd452">for free.</span></h2><p style="text-align:center;color:#eadff5;margin:0 auto 30px">No sign-up or credit card required. Start with an example or enter your own numbers.</p><div class="features-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px"><article class="feature-card"><span style="color:#ffda64;font-weight:600">Employees & business owners</span><h3>India tax guide</h3><p class="km-value">Find the ITR forms to review, compare salary tax scenarios and check GST invoices before filing.</p><a class="km-try" aria-label="Use it for free — India tax guide" href="tools/tax.html" target="_blank" rel="noopener">Use it for free ↗</a></article><article class="feature-card"><span style="color:#ffda64;font-weight:600">VCs & fund managers</span><h3>VC bridge reserve stress test</h3><p class="km-value">See how much capital you need if several companies run short of cash and a co-investor pulls out.</p><a class="km-try" aria-label="Use it for free — VC bridge reserve stress test" href="tools/reserves.html" target="_blank" rel="noopener">Use it for free ↗</a></article><article class="feature-card"><span style="color:#ffda64;font-weight:600">Consultants & agencies</span><h3>Consultant change request planner</h3><p class="km-value">Price extra work, reset the deadline and follow up on unpaid invoices in one editable client email.</p><a class="km-try" aria-label="Use it for free — Consultant change request planner" href="tools/client.html" target="_blank" rel="noopener">Use it for free ↗</a></article></div></section>
 <section class="sky-section" id="dataroom">
   <div class="sky-box" id="skyBox">
     <canvas id="skyCanvas"></canvas>
