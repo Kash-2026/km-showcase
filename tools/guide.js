@@ -15,7 +15,7 @@ function route(){
  }
  $('plan').textContent=answer;$('checks').replaceChildren();
  for(const text of list){let l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';l.append(i,text);$('checks').append(l)}
- const update=()=>{$('progress').textContent=list.length?$('checks').querySelectorAll(':checked').length+' of '+list.length+' record groups reviewed. This tracks preparation only.':''};
+ const update=()=>{const checked=$('checks').querySelectorAll(':checked').length;$('checkmeter').hidden=!list.length;$('checkfill').style.width=(list.length?checked/list.length*100:0)+'%';$('checkdownload').disabled=!list.length;$('progress').textContent=list.length?$('checks').querySelectorAll(':checked').length+' of '+list.length+' record groups reviewed. This tracks preparation only.':''};
  $('checks').onchange=update;update()
 }
 for(const id of ['work','profile','flag'])$(id).onchange=route;
@@ -31,11 +31,12 @@ function liability(x,modern){
 }
 function calc(){
  const [p,i,e,d]=['pay','bank','exempt','ded'].map(k=>$(k).valueAsNumber);
- const out=$('amount');
+ const out=$('amount');$('tax-kpis').hidden=true;$('tax-kpis').replaceChildren();
  if(!$('eligible').checked||['business','both','consult','entity','other'].includes($('work').value)||$('flag').checked||$('profile').value==='complex'){out.textContent='Salary illustration only. Use the official calculator for business, combined or complex income.';return}
  if(!$('math').checkValidity()||p+i>5000000||e>p||d>Math.max(0,p-e-50000)+i){out.textContent='Check all four fields. Use whole rupees, valid exemptions and deductions, and a combined income up to ₹50 lakh.';return}
  const oldBase=Math.max(0,p-e-50000)+i-d,newBase=Math.max(0,p-75000)+i;
  const o=liability(oldBase,false),n=liability(newBase,true);
+ const totals=$('tax-kpis');totals.hidden=false;for(const [label,value] of [['New regime',rupee(n)],['Old regime',rupee(o)],['Difference',rupee(Math.abs(o-n))]]){let card=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');card.className='kpi';a.textContent=label;b.textContent=value;card.append(a,b);totals.append(card)}
  out.textContent='New regime · taxable '+rupee(newBase)+' → estimated tax '+rupee(n)+'\nOld regime · taxable '+rupee(oldBase)+' → estimated tax '+rupee(o)+'\n'+(n===o?'Equal estimated tax.':(n<o?'New':'Old')+' regime lower by '+rupee(Math.abs(o-n))+' if available.')+'\nEstimated old-regime tax reduction from the deductions entered: '+rupee(liability(oldBase+d,false)-o)+'.\n\nIncludes salary standard deduction up to ₹75,000 new / ₹50,000 old, applicable section 87A rebate, new-regime marginal relief and 4% cess. Before tax already paid.'
 }
 $('sample').onclick=()=>{if(['business','both','consult','entity','other'].includes($('work').value)||$('flag').checked||$('profile').value==='complex'){calc();return}
@@ -64,3 +65,5 @@ async function enable(){
  try{session=await LanguageModel.create();const label=await session.prompt('Select the topic closest to the user question. Respond with just its lowercase key, or unknown. '+topics.map(t=>t[0]+'='+t[1]).join('; ')+'\nQuestion: '+q);answer(label.trim().toLowerCase())}catch{$('reply').textContent='AI unavailable. Use Find an answer.'}finally{session?.destroy();$('ai').disabled=false}}
 }
 enable().catch(()=>{});
+
+$('checkdownload').onclick=()=>{const text=['Kashmakr · AY 2026–27 preparation checklist',$('plan').textContent,...Array.from($('checks').querySelectorAll('label'),l=>(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent),'Review eligibility and submit only on the official portal.'];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text.join('\n\n')],{type:'text/plain'}));a.download='itr-preparation-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};

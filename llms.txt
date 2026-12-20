@@ -4,7 +4,7 @@
 
 ## Audiences
 - [Investor memo](https://kash-2026.github.io/km-showcase/investor.html)
-- [Free products](https://kash-2026.github.io/km-showcase/tools/)
+- [MARZ Workforce](https://mars-workforce.ai.studio/)
 
 ## Products
 - [India tax guide](https://kash-2026.github.io/km-showcase/tools/tax.html) Find your filing route, compare salary tax scenarios and resolve missing GST invoices.
